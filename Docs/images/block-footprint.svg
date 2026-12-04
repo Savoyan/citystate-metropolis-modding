@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390">
+<rect width="860" height="390" fill="#ffffff"/>
+<text x="330" y="30" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">A footprint: each cell's open sides decide its shape</text>
+<rect x="60" y="260" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="60" y1="350" x2="150" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="60" y1="260" x2="60" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="105.0" y="315.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<rect x="150" y="260" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="150" y1="350" x2="240" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="195.0" y="315.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<rect x="60" y="170" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="60" y1="170" x2="60" y2="260" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="105.0" y="225.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<rect x="150" y="170" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="240" y1="170" x2="240" y2="260" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="195.0" y="225.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<rect x="60" y="80" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="60" y1="80" x2="150" y2="80" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="60" y1="80" x2="60" y2="170" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="105.0" y="135.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<rect x="150" y="80" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="150" y1="80" x2="240" y2="80" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="240" y1="80" x2="240" y2="170" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="195.0" y="135.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<rect x="240" y="260" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="240" y1="260" x2="330" y2="260" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="240" y1="350" x2="330" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="285.0" y="315.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">H</text>
+<rect x="330" y="260" width="90" height="90" fill="#d9d4c7" stroke="#999"/>
+<line x1="330" y1="260" x2="420" y2="260" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="420" y1="260" x2="420" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<line x1="330" y1="350" x2="420" y2="350" stroke="#c0392b" stroke-width="6" stroke-linecap="square"/>
+<text x="375.0" y="315.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">U</text>
+<text x="460" y="100" font-size="14" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Corners take L, the long sides of the 2-cell body take I,</text>
+<text x="460" y="124" font-size="14" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">the 1-cell wing takes H in its middle and U at its end.</text>
+<text x="460" y="148" font-size="14" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">A cell surrounded on all four sides is O (roof only).</text>
+<text x="460" y="172" font-size="14" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Rows are stacked: one ground row, then upper rows,</text>
+<text x="460" y="196" font-size="14" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">then the roof row, each with the same shapes per cell.</text>
+</svg>

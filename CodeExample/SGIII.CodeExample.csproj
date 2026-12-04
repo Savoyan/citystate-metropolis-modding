@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Example code mod. Build:  dotnet build -c Release
+       The game's assemblies are referenced from your installation: set GameDir if the game is not in the default Steam library:
+         dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis"
+       With -p:Deploy=true the DLL (and icon.png) are copied into the game's Mods folder as a ready mod. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>PinsExample</AssemblyName>
+    <Nullable>disable</Nullable>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <ManagedDir>$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
+    <ModFolder>$(USERPROFILE)\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods\Pins Example</ModFolder>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <!-- Every game and Unity assembly, never copied next to the mod (the game already has them) -->
+  <ItemGroup>
+    <Reference Include="$(ManagedDir)\*.dll" Exclude="$(ManagedDir)\System*.dll;$(ManagedDir)\mscorlib.dll;$(ManagedDir)\netstandard.dll;$(ManagedDir)\Microsoft.*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')">
+    <Error Text="Game assemblies not found in $(ManagedDir). Pass -p:GameDir=&quot;...\Citystate Metropolis&quot;." />
+  </Target>
+
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <MakeDir Directories="$(ModFolder)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
+    <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
+    <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
+  </Target>
+</Project>

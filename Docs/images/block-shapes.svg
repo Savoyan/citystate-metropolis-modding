@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="335" viewBox="0 0 960 335">
+<rect width="960" height="335" fill="#ffffff"/>
+<text x="480.0" y="28" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">The five block shapes, top view as you model them in Blender (block centred on the origin, 6 x 6 m)</text>
+<rect x="60" y="70" width="120" height="120" fill="#d9d4c7" stroke="#999"/>
+<line x1="60" y1="70" x2="60" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<line x1="60" y1="190" x2="180" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<line x1="60" y1="70" x2="180" y2="70" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<text x="120.0" y="140.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">U</text>
+<text x="120.0" y="216" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">end of a 1-cell wing: 3 facades,</text>
+<text x="120.0" y="234" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">joins its neighbour at +X</text>
+<circle cx="120.0" cy="156.0" r="2.5" fill="#222"/>
+<rect x="240" y="70" width="120" height="120" fill="#d9d4c7" stroke="#999"/>
+<line x1="240" y1="70" x2="240" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<line x1="240" y1="190" x2="360" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<text x="300.0" y="140.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">L</text>
+<text x="300.0" y="216" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">corner: 2 facades</text>
+<circle cx="300.0" cy="156.0" r="2.5" fill="#222"/>
+<rect x="420" y="70" width="120" height="120" fill="#d9d4c7" stroke="#999"/>
+<line x1="420" y1="70" x2="420" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<line x1="540" y1="70" x2="540" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<text x="480.0" y="140.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">H</text>
+<text x="480.0" y="216" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">middle of a 1-cell wing:</text>
+<text x="480.0" y="234" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">facades on 2 opposite sides</text>
+<circle cx="480.0" cy="156.0" r="2.5" fill="#222"/>
+<rect x="600" y="70" width="120" height="120" fill="none" stroke="#999" stroke-dasharray="4 4"/>
+<rect x="600" y="70" width="24.0" height="120" fill="#d9d4c7" stroke="#999"/>
+<line x1="600" y1="70" x2="600" y2="190" stroke="#c0392b" stroke-width="7" stroke-linecap="square"/>
+<text x="660.0" y="140.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">I</text>
+<text x="660.0" y="216" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">edge of a wider building:</text>
+<text x="660.0" y="234" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">only the facade strip</text>
+<circle cx="660.0" cy="156.0" r="2.5" fill="#222"/>
+<rect x="780" y="70" width="120" height="120" fill="#8a9bb0" stroke="#999"/>
+<text x="840.0" y="140.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">O</text>
+<text x="840.0" y="216" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">inside: roof rows only</text>
+<text x="840.0" y="234" font-size="13" text-anchor="middle" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">(walls are hidden)</text>
+<circle cx="840.0" cy="156.0" r="2.5" fill="#222"/>
+<line x1="60" y1="310" x2="100" y2="310" stroke="#222" stroke-width="2"/><text x="108" y="315" font-size="13" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">+X</text>
+<line x1="60" y1="310" x2="60" y2="270" stroke="#222" stroke-width="2"/><text x="66" y="266" font-size="13" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">+Y</text>
+<line x1="170" y1="305" x2="210" y2="305" stroke="#c0392b" stroke-width="7"/><text x="220" y="310" font-size="13" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">facade (street side)</text>
+<text x="390" y="302" font-size="13" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">Every shape is modelled in this orientation:</text>
+<text x="390" y="320" font-size="13" text-anchor="start" font-weight="normal" fill="#222" font-family="Segoe UI, Helvetica, Arial, sans-serif">the game turns each block in 90° steps so its facades face out.</text>
+</svg>
