@@ -180,7 +180,3 @@ A real tool shows a preview while dragging (your own line or ghost) and edits on
 - **Indices are not identities.** See Saving and undo.
 - **While the player draws a road**, road edits wait (`The road tool is building a road`): retry next frame.
 - **Events.** `RoadNetworkChanged` is raised once per commit (also the game's own builds); `LotRemoved` for each lot removed. Don't edit roads from a `RoadNetworkChanged` handler without a guard: your edit commits and raises it again.
-
-## Test in the Editor
-
-`SGIII > Modding > Test Edit API (Play Mode, city loaded)` (the `SGModEditTest` editor script) shows a refusal, moves a dead end 4 m and back, adds a 30 m road from it and removes it, moves the first prop 2 m (turned 15°) and back, and logs before and after in the Console (`[SGModEdit test]`).
