@@ -107,6 +107,36 @@ preview.Dispose();                                         // Gone for good
 - Labels use the game's UI font, centred above their point, and hide behind the camera. Keep them short and few (each is a UI text placed every frame).
 - Drawings belong to the scene: the game clears all of them when the scene unloads. Create yours in `OnSceneReady`, and clear a tool's preview in its `OnDisable`.
 
+## Where your buttons go
+
+The game keeps two places for mod buttons. Use them for every button that opens your mod: they never cover the game's buttons or another mod's, they scroll when many mods are installed, and they stay valid when an update adds buttons to the game.
+
+```csharp
+// In OnSceneReady
+Sprite icon = SGModAPI.LoadSprite(Path.Combine(Folder, "icon.png"));
+SGModAPI.AddMenuButton(SGToolMenu.Utilities, icon, "My parking lots", () => SGModAPI.OpenTool(tool));   // In a category (Early Access v1.3 or later)
+SGModAPI.AddToolButton(icon, "My tool", () => SGModAPI.OpenTool(tool));                                  // In no category (every version)
+```
+
+| Your mod adds | Call | Where the player finds it |
+|---|---|---|
+| Roads, road editing, traffic, transit | `AddMenuButton(SGToolMenu.Transports, ...)` | Transports bar > mods button |
+| Zones, lots, homes, shops, offices, industry | `AddMenuButton(SGToolMenu.Zoning, ...)` | Zoning bar > mods button |
+| Schools, health, police, other public services | `AddMenuButton(SGToolMenu.Services, ...)` | Services bar > mods button |
+| Power, water, waste, public parking | `AddMenuButton(SGToolMenu.Utilities, ...)` | Utilities bar > mods button |
+| Parks, sports, props, fences, paths | `AddMenuButton(SGToolMenu.Recreation, ...)` | Recreation bar > mods button |
+| Terrain, water, plants | `AddMenuButton(SGToolMenu.Landscaping, ...)` | Landscaping bar > mods button |
+| Anything else: a general tool (move, copy), a window, statistics, cheats | `AddToolButton(...)` | Demand panel > mods button |
+
+- **Never place a button in the game's bars or panels yourself**: no `Instantiate` of a game button, no `CreateIconButton` under `ToolManager._.transportParent`, `utilityParent` and the like, no floating button on the screen, no section button of your own in the main bar. The bars are nearly full: with a few mods, or after a game update, such buttons end up off the screen or on top of each other.
+- One button per tool. A mod with many options opens one [window](#ui-kit-sgmoduiresources) instead of adding many buttons.
+- An option that only makes sense inside a game panel (a setting of the road panel, for instance) may stand in that panel. Everything that opens a tool or a window goes through the two calls above.
+- The icon: a square PNG with a transparent or dark background, 128 x 128 px or more. It is shown at 128 (category) or 104 (mods panel) canvas units; the game sets the size and the place. The text is the button's tooltip.
+- Both calls return the `Button`: hide it with `SetActive(false)` or destroy it later. The game shows a mods button only where at least one mod has a visible button.
+- A tool opened with `OpenTool` from a category's list leaves the bar and the list open, and a gold frame marks its button while it runs. If your button turns on the game's lot tool or road tool, the list closes by itself: their panels use the same place.
+- `AddMenuButton` and `SGToolMenu` exist since **Early Access v1.3**. If the compiler doesn't find them, the installed game is older: use `AddToolButton` until the update. In v1.2 and earlier, `AddToolButton` shows its buttons in a strip above the bottom bar.
+- **Your mod already adds buttons to the game's bars?** Replace that code (cloning, measuring the last button, anchoring) with one `AddMenuButton` call per button and delete the rest. Keep your tool and window code.
+
 ## Tools
 
 ```csharp
@@ -114,7 +144,7 @@ PinTool tool = new GameObject("My tool").AddComponent<PinTool>(); tool.enabled =
 SGModAPI.AddToolButton(SGModAPI.LoadSprite(Path.Combine(Folder, "icon.png")), "My tool", () => SGModAPI.OpenTool(tool));
 ```
 
-`SGModAPI.OpenTool(behaviour)` closes the game's tools and enables yours; the game's tools, Escape and `SGModAPI.CloseTool()` disable it. While it runs the camera's left-drag rotation and the building inspector stay off. Stop on right click like the game's tools: `if (SGInput._.GetSecondaryClick()) SGModAPI.CloseTool();`. The tool buttons show once a city runs (not on the new-map panel), and `OpenTool` does nothing before that.
+`SGModAPI.OpenTool(behaviour)` closes the game's tools and enables yours; the game's tools, Escape and `SGModAPI.CloseTool()` disable it. While it runs the camera's left-drag rotation and the building inspector stay off. Stop on right click like the game's tools: `if (SGInput._.GetSecondaryClick()) SGModAPI.CloseTool();`. The buttons show once a city runs (not on the new-map panel), and `OpenTool` does nothing before that. Which call to use for the button: [Where your buttons go](#where-your-buttons-go).
 
 Input: `SGInput._.GetActionDown(PlayerInputAction.PrimaryAction)` (the player's left click), `SGInput._.GetSecondaryClick()`, `SGInput._.GetUndoDown()` (the game's Undo, Ctrl+Z by default), your own keys ([Keys](#keys)). The mouse: `Raycaster.hit` (terrain point under the cursor), `Raycaster.ray`, `Raycaster.overUI`, `Raycaster.targetLot`, `Raycaster.targetObject` (lot, road or prop under the cursor).
 
@@ -146,7 +176,7 @@ kit.CreateDropdown(content, new[] { "One", "Two" }, 0, 0, 320, 600, i => { });
 kit.CreateInput(content, "text", 0, 400, 600, 64, TMPro.TMP_InputField.ContentType.Standard, text => { });
 kit.CreateScrollList(content, 0, 480, 1100, 200, out RectTransform rows);
 RectTransform row = SGModUIResources.AddRow(rows, 64);                                        // Rows stack from the top
-kit.CreateIconButton(content, sprite, 1040, 0, 64, () => { }, "Tooltip text");
+kit.CreateIconButton(content, sprite, 1040, 0, 64, () => { }, "Tooltip text");                // In your windows only: see "Where your buttons go"
 SGModUIResources.SetTooltip(anyControl, "Tooltip text");
 SGModUIResources.Place(control, x, y, width, height);                                        // Move or resize later
 ```

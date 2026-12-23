@@ -91,8 +91,19 @@ To match vanilla content, start from the templates: `bpy.ops.wm.obj_import(filep
 
 See [Docs/CodeMods.md](Docs/CodeMods.md): a .NET DLL referencing the game's managed assemblies, one public class deriving from `SGCodeMod`, Harmony available. Build with `dotnet build`, copy the DLL into a mod folder, relaunch the game (code loads once per launch), read `Player.log`.
 
+**Buttons: always use the game's two places for mods.** This is the rule AI-written mods break most often, and it clutters every player's screen.
+
+- A tool that belongs to a category of the tool bar: `SGModAPI.AddMenuButton(SGToolMenu.Transports, icon, "Tooltip", onClick)`, with `Transports`, `Zoning`, `Services`, `Utilities`, `Recreation` or `Landscaping`.
+- Everything else (general tools, windows, cheats, statistics): `SGModAPI.AddToolButton(icon, "Tooltip", onClick)`.
+- Don't clone the game's buttons, don't parent anything to `ToolManager._.transportParent`, `zoningParent`, `eduHealthParent`, `utilityParent`, `leisureParent`, `terrainParent` or `toolsSpriteGroup`, and don't put a floating button on the screen. If the user asks for a button "next to" a game button, use `AddMenuButton` with that button's category and tell them why.
+- When you update a mod that places its own buttons, replace that code with these calls.
+- `AddMenuButton` needs Early Access v1.3. If `SGModAPI.AddMenuButton` doesn't compile, the installed game is older: use `AddToolButton`.
+
+The table of what goes where: [Docs/CodeMods.md, "Where your buttons go"](Docs/CodeMods.md#where-your-buttons-go).
+
 ## Pitfalls
 
+- Buttons added to the game's bars by hand overlap other mods and break with game updates: use `AddMenuButton` or `AddToolButton` (Code mods, above).
 - Content changes apply at the next city load (in the creator, Try in city shows most types at once; not building or road styles); code changes at the next launch.
 - A Workshop copy of a mod is replaced by an enabled local folder with the same `id` and `workshopId` in its mod.json (the creator's working copy). Disable the local copy to run the published one.
 - Don't rename items or change `id` after publishing: cities would lose the content. They keep its identity and show stand-ins: placed props and fences of a mod that isn't active show as cardboard placeholders, buildings of a missing style use their family's first style. The Mods window opens on a missing mod once, at the first load after it went missing (the city's next save remembers it was shown).

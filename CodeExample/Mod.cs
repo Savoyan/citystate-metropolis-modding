@@ -8,7 +8,7 @@ using UnityEngine;
 // would be confused with the game's in error reports.
 namespace PinsExample
 {
-    // Example code mod for Citystate Metropolis: "Pins". A tool (button above the tool bar) drops pins on the ground where
+    // Example code mod for Citystate Metropolis: "Pins". A tool (button in the mods panel above the demand panel) drops pins on the ground where
     // you click, with a preview marker under the cursor (SGModDraw) that shows the speed of a vehicle there (the traffic hook);
     // a key the player can rebind opens and closes the tool; a window sets their size and visibility; the pins are saved with
     // the city; a monthly event and a Harmony patch show the other two ways to react to the game.
@@ -61,6 +61,8 @@ namespace PinsExample
             tool.enabled = false;
             host.AddComponent<PinKey>().tool = tool;
             Sprite icon = SGModAPI.LoadSprite(Path.Combine(Folder, "icon.png")); // Shipped next to the DLL
+            // A general tool. One that belongs to a category of the tool bar uses SGModAPI.AddMenuButton(SGToolMenu.Transports, ...) instead
+            // (Docs/CodeMods.md, "Where your buttons go"). Never add buttons to the game's bars yourself
             SGModAPI.AddToolButton(icon, "Pins: click the ground to drop a pin", () => SGModAPI.OpenTool(tool));
             positions.Clear();
             pins.Clear();

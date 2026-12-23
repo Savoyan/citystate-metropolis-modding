@@ -108,7 +108,7 @@ In the new-map panel, turn on the custom heightmap mode and pick the file: the p
 
 ### Code mods
 
-A DLL in a mod folder with one public class deriving from `SGCodeMod`. See [CodeMods.md](Docs/CodeMods.md) and the example project in `CodeExample/`. Code mods run like any program on the player's computer: the game shows a "Contains code" badge and a warning, and the Workshop page gets a notice.
+A DLL in a mod folder with one public class deriving from `SGCodeMod`. See [CodeMods.md](Docs/CodeMods.md) and the example project in `CodeExample/`. The game has a place for mod buttons in each category of the tool bar, and one for general tools: [Where your buttons go](Docs/CodeMods.md#where-your-buttons-go). Code mods run like any program on the player's computer: the game shows a "Contains code" badge and a warning, and the Workshop page gets a notice.
 
 ### Saves and missing mods
 
